@@ -1,0 +1,29 @@
+# Local development services. Start with: docker compose up -d
+name: cuspyd
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: cuspyd
+      POSTGRES_PASSWORD: cuspyd
+      POSTGRES_DB: cuspyd
+    ports:
+      - "127.0.0.1:55470:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./backend/docker/init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cuspyd"]
+      interval: 2s
+      retries: 20
+
+  # Fake SMTP server: every email the API sends shows up at http://localhost:18025
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "127.0.0.1:11025:1025"
+      - "127.0.0.1:18025:8025"
+
+volumes:
+  db-data:

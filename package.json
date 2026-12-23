@@ -1,0 +1,18 @@
+{
+  "name": "cuspyd",
+  "private": true,
+  "scripts": {
+    "setup": "npm install && npm run install:all && npm run services && npm run db:migrate && npm run db:seed",
+    "install:all": "npm install --prefix backend && npm install --prefix frontend",
+    "services": "docker compose up -d --wait",
+    "db:migrate": "npm run db:migrate --prefix backend",
+    "db:seed": "npm run db:seed --prefix backend",
+    "admin:create": "npm run admin:create --prefix backend --",
+    "dev": "concurrently -n api,web -c blue,green \"npm run dev --prefix backend\" \"npm run dev --prefix frontend\"",
+    "build": "npm run build --prefix frontend",
+    "test": "npm test --prefix backend"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

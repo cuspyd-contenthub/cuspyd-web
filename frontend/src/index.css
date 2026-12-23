@@ -1,0 +1,191 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ---------- Brand + shadcn tokens ---------- */
+:root {
+  --ink: #12263f;
+  --navy: #0d3a66;
+  --brand: #197cd6;
+  --brand-bright: #3695e2;
+  --glow: #7cd1fe;
+  --aqua: #b4e2ff;
+  --sky: #f1f7fc;
+  --pop: #0066cc;
+  --coral-soft: #e6f2fc;
+
+  --background: #ffffff;
+  --foreground: #12263f;
+  --card: #ffffff;
+  --card-foreground: #12263f;
+  --popover: #ffffff;
+  --popover-foreground: #12263f;
+  --primary: #197cd6;
+  --primary-foreground: #ffffff;
+  --secondary: #eff4ff;
+  --secondary-foreground: #0f63b0;
+  --muted: #f5f8ff;
+  --muted-foreground: #475569;
+  --accent: #eff4ff;
+  --accent-foreground: #197cd6;
+  --destructive: #dc2626;
+  --border: #e3eaf8;
+  --input: #dce5f7;
+  --ring: #197cd6;
+  --radius: 0.85rem;
+}
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Outfit Variable", "Plus Jakarta Sans Variable", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --color-ink: var(--ink);
+  --color-navy: var(--navy);
+  --color-brand: var(--brand);
+  --color-brand-bright: var(--brand-bright);
+  --color-glow: var(--glow);
+  --color-aqua: var(--aqua);
+  --color-sky: var(--sky);
+  --color-pop: var(--pop);
+  --color-coral-soft: var(--coral-soft);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* ---------- Animations ---------- */
+@keyframes marquee {
+  to { transform: translate(-50%); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes shine {
+  to { background-position: 200%; }
+}
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+@keyframes page-turn {
+  0% { opacity: 1; transform: rotateY(0); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: rotateY(-120deg); }
+}
+@keyframes pop-in {
+  0% { opacity: 0; transform: scale(0.96); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .animate-marquee { animation: marquee 36s linear infinite; }
+  .animate-float { animation: float 6s ease-in-out infinite; }
+  .animate-float-slow { animation: float 8s ease-in-out 1.2s infinite; }
+  .animate-shine { animation: shine 6s linear infinite; }
+  .animate-spin-slow { animation: spin-slow 40s linear infinite; }
+  .animate-pop-in { animation: pop-in 0.35s ease-out both; }
+}
+
+/* ---------- 3D card flips (flashcards, notes) ---------- */
+.perspective-1000 { perspective: 1200px; }
+.preserve-3d { transform-style: preserve-3d; }
+.backface-hidden { backface-visibility: hidden; }
+.rotate-y-180 { transform: rotateY(180deg); }
+.preserve-3d.transitioning {
+  transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+/* ---------- Decorative utilities ---------- */
+.text-gradient {
+  color: transparent;
+  background-image: linear-gradient(90deg, #0066cc 0%, #197cd6 30%, #59b3f0 65%, #0066cc 100%);
+  background-size: 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.bg-dots {
+  background-image: radial-gradient(#197cd624 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.bg-dots-light {
+  background-image: radial-gradient(#ffffff1f 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* ---------- Range inputs ---------- */
+input[type="range"].savings-slider {
+  accent-color: var(--brand);
+}
+input[type="range"].savings-range {
+  appearance: none;
+  background: linear-gradient(90deg, #fff 0%, #fff var(--fill, 50%), #ffffff38 var(--fill, 50%));
+  cursor: pointer;
+  border-radius: 999px;
+  height: 10px;
+}
+input[type="range"].savings-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  background: #fff;
+  border: 6px solid #0066cc;
+  border-radius: 999px;
+  width: 28px;
+  height: 28px;
+  transition: transform 0.15s;
+  box-shadow: 0 6px 20px #0d3a6673;
+}
+input[type="range"].savings-range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+input[type="range"].savings-range::-moz-range-thumb {
+  background: #fff;
+  border: 6px solid #0066cc;
+  border-radius: 999px;
+  width: 18px;
+  height: 18px;
+  box-shadow: 0 6px 20px #0d3a6673;
+}
+
+/* Admin portal: tighter corners than the marketing site. Set on <html> while
+   the admin is open so dialogs and menus (rendered in portals) follow too. */
+:root.admin-scope {
+  --radius: 0.6rem;
+}
